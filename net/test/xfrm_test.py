@@ -342,12 +342,12 @@ class XfrmFunctionalTest(xfrm_base.XfrmLazyTest):
 
   # TODO: Add tests for ESP (non-encap) sockets.
   def testUdpEncapSameSpisNullAuth(self):
-    # Use the same SPI both inbound and outbound because this lets us receive
-    # encrypted packets by simply replaying the packets the kernel sends
-    # without having to disable authentication
     self._RunEncapSocketPolicyTest(4, TEST_SPI, TEST_SPI, True)
 
   def testUdpEncapSameSpis(self):
+    # Use the same SPI both inbound and outbound because this lets us receive
+    # encrypted packets by simply replaying the packets the kernel sends
+    # without having to disable authentication
     self._RunEncapSocketPolicyTest(4, TEST_SPI, TEST_SPI, False)
 
   def testUdpEncapDifferentSpisNullAuth(self):
@@ -404,7 +404,7 @@ class XfrmFunctionalTest(xfrm_base.XfrmLazyTest):
     netid, myaddr, remoteaddr, encap_sock, encap_port, s = \
         self._SetupUdpEncapSockets(version)
 
-    # Create inbound and outbound SAs that specify UDP encapsulation.
+    # Create an inbound SA that specifies UDP encapsulation.
     reqid = 123
     encaptmpl = xfrm.XfrmEncapTmpl((xfrm.UDP_ENCAP_ESPINUDP, htons(encap_port),
                                     htons(xfrm_base.REMOTE_UDP_ENCAP_PORT),
@@ -607,10 +607,10 @@ class XfrmFunctionalTest(xfrm_base.XfrmLazyTest):
     self.assertEqual(1, len(packets))
     output_pkt = packets[0]
     output_pkt, esp_hdr = xfrm_base.DecryptPacketWithNull(output_pkt)
+    # length of the payload plus the UDP header
     self.assertEqual(output_pkt[scapy.UDP].len, len(b"output_hello") + 8)
     self.assertEqual(remote_addr, output_pkt.dst)
     self.assertEqual(remote_port, output_pkt[scapy.UDP].dport)
-    # length of the payload plus the UDP header
     self.assertEqual(b"output hello", bytes(output_pkt[scapy.UDP].payload))
     self.assertEqual(0xABCD, esp_hdr.spi)
     sock.close()

@@ -455,7 +455,7 @@ class Xfrm(netlink.NetlinkSocket):
       msg_type: an XFRM_MSG_* type
       req: an unpacked netlink request message body cstruct
       nlattrs: an unpacked list of two-tuples of (NLATTR_* type, body) where
-          the body is an unpacked cstruct
+          the body is an unpacked cstruct or packed bytes
       flags: a list of flags for the expected handling; if no flags are
           provided, an ACK response is assumed.
     """
