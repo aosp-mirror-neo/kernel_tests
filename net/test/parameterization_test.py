@@ -25,7 +25,7 @@ def InjectTests():
   ParmeterizationTest.InjectTests()
 
 
-# This test class ensures that the Parameterized Test generator in utils.py
+# This test class ensures that the Parameterized Test generator in util.py
 # works properly. It injects test methods into itself, and ensures that they
 # are generated as expected, and that the TestClosures being run are properly
 # defined, and running different parameterized tests each time.

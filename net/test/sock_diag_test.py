@@ -675,7 +675,7 @@ class SockDestroyTcpTest(tcp_test.TcpBaseTest, SockDiagBaseTest):
       self.CloseSockets()
 
   def FindChildSockets(self, s):
-    """Finds the SYN_RECV child sockets of a given listening socket."""
+    """Finds SYN_RECV or ESTABLISHED child sockets of a listening socket."""
     d = self.sock_diag.FindSockDiagFromFd(self.s)
     req = self.sock_diag.DiagReqFromDiagMsg(d, IPPROTO_TCP)
     req.states = 1 << tcp_test.TCP_SYN_RECV | 1 << tcp_test.TCP_ESTABLISHED
