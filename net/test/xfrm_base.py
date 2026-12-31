@@ -248,8 +248,9 @@ def DecryptPacketWithNull(packet):
   """Apply null decryption to a packet.
 
   This performs ESP decapsulation on the given packet. The input packet is
-  assumed to be a UDP packet. This function will remove the ESP header and
-  trailer bytes from an ESP packet.
+  assumed to be an ESP packet (encapsulating a UDP packet in transport mode,
+  or an IPv4/IPv6 packet in tunnel mode). This function will remove the ESP
+  header and trailer bytes from the packet.
 
   TODO: Support TCP
 
