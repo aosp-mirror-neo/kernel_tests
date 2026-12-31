@@ -212,7 +212,7 @@ class SockDiag(netlink.NetlinkSocket):
       instructions: list of instruction tuples
 
     Returns:
-      A string, the raw bytecode.
+      A bytes object, the raw bytecode.
     """
     args = []
     positions = [0]

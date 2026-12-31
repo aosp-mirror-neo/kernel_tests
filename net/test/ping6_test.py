@@ -544,7 +544,7 @@ class Ping6Test(multinetwork_base.MultiNetworkBaseTest):
     s2.close()
     s3.close()
 
-    # Binding both IPv4 and IPv6 to the same socket works.
+    # Binding IPv4 and IPv6 ping sockets simultaneously works.
     s4 = net_test.IPv4PingSocket()
     s6 = net_test.IPv6PingSocket()
     s4.bind(("0.0.0.0", 444))
